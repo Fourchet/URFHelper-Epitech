@@ -5,6 +5,7 @@
 ** eliza
 */
 
+
 .head-vid {
     display:flex;
 }
@@ -37,11 +38,16 @@
     height: 200px;
 }
 
-.start-btn {
-    margin-top: 20px;
-    width: 100%;
-    height: 140px;
-    border-radius: 7%;
-    color: white;
+.get-btn {
     background-color: black;
+    border: none;
+    color: white;
+    padding: 15px 32px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 25px;
+    margin: 4px 2px;
+    cursor: pointer;
+    border-radius: 7%;
 }
