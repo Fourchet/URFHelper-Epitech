@@ -82,15 +82,6 @@ body {
     margin-left: 5%;
 }
 
-.ben-grid {
-    margin-left: 50px;
-}
-
-.ben-grid > * {
-    height: 750px;
-    width: 650px
-}
-
 .lp-gain {
     color: white;
     font-family: league;
@@ -98,4 +89,20 @@ body {
     text-align: center;
     grid-column: 2;
     grid-row: 1;
+}
+
+.ben-grid {
+    background-color: #43464b;
+    font-family: league;
+    margin-left: 500px;
+    margin-top: 150px;
+}
+
+.first-row-inf {
+    display: flex;
+
+}
+
+.sec-row-inf {
+    display: flex;
 }
