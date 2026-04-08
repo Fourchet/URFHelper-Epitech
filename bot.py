@@ -9,9 +9,23 @@ import pykeapi
 import dotenv
 import os
 
+def is_riot_id_valid(id:str)->bool:
+    if "#" not in id:
+        return False
+    id = id.split("#")
+    print(id)
+    if len(id[0]) < 3 or len(id[0]) > 16:
+        return False
+    if len(id[1]) < 3 or len(id[1]) > 5:
+        False
+    return True
+
 dotenv.load_dotenv()
 
-token = os.getenv("DISCORD_TOKEN")
+is_active:bool = False
+token:str = os.getenv("DISCORD_TOKEN")
+riot_id:str = ""
+input:str = ""
 
 default_intents = dis.Intents.default()
 default_intents.message_content = True
@@ -24,6 +38,14 @@ async def on_ready():
 
 @client.event
 async def on_message(message):
-    if message.content == "Hello":
-        await pykeapi.main()
+    if message.content.startswith("!eliza") and not is_active:
+        riot_id = message.content.split()[1]
+        if not is_riot_id_valid(riot_id):
+            print(riot_id)
+            print("please enter a valid riot id")
+            return
+        is_active == True
+        return
+    input = message.content
+    await pykeapi.main()
 client.run(token)
