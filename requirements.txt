@@ -12,3 +12,5 @@ propcache==0.4.1
 python-dotenv==1.2.2
 typing_extensions==4.15.0
 yarl==1.23.0
+requests==2.33.1
+pyketools==3.0b1
