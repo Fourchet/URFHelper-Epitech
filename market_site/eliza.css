@@ -5,9 +5,20 @@
 ** eliza
 */
 
+@font-face {
+    font-family: league;
+    src: url("./font/League.otf") format("opentype");
+}
+
+body {
+    --bckgd-color: #000040;
+    --lol-text: #c8aa6e;
+    background-color: black;
+}
 
 .head-vid {
     display:flex;
+    height: 1250px;
 }
 
 .head-gif {
@@ -18,24 +29,29 @@
     left:0;
     margin: 0;
     z-index: 0;
+    background: linear-gradient(to bottom, transparent 60%, var(--bckgd-color));
 }
 
 .head-text {
-    width: 400px;
+    position: absolute;
+    width: 500px;
     z-index: 1;
-    margin-top: 350px;
-    margin-left: 38%;
+    top: 400px;
+    left: 38%;
     display: flex;
     flex-direction: column;
     align-items: center;
+    z-index: 0;
     justify-content: center;
 }
 
 .announce-txt {
-    background-color: #00035B;
+    background-color: var(--bckgd-color);
+    color: white;
     border-radius: 7%;
     width: 100%;
-    height: 200px;
+    height: 250px;
+    text-align: center;
 }
 
 .get-btn {
@@ -50,4 +66,43 @@
     margin: 4px 2px;
     cursor: pointer;
     border-radius: 7%;
+    font-family: league;
+}
+
+.wel-title {
+    font-family: league;
+    font-size: 45px;
+    margin-bottom: 25px;
+}
+
+.ben-title {
+    font-family: league;
+    font-size: 300%;
+    color: #c8aa6e;
+    margin-left: 5%;
+}
+
+.lp-gain {
+    color: white;
+    font-family: league;
+    font-size: 50px;
+    text-align: center;
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.ben-grid {
+    background-color: #43464b;
+    font-family: league;
+    margin-left: 500px;
+    margin-top: 150px;
+}
+
+.first-row-inf {
+    display: flex;
+
+}
+
+.sec-row-inf {
+    display: flex;
 }

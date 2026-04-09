@@ -1,5 +1,6 @@
 .venv/
 __pycache__/
 apitesting.py
-path
+path/
+.env
 
