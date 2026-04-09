@@ -4,7 +4,7 @@ import requests
 
 from dotenv import load_dotenv
 
-from pyke import Continent, DataDragon, Pyke, Region
+from pyke import Continent, DataDragon, Pyke, Region 
 
 load_dotenv()
 API_KEY = os.getenv("RIOT_API_KEY")
@@ -69,30 +69,30 @@ def route_user_input(user_message):
                 {
                     "role": "system",
                     "content": """You are a League of Legends assistant router.
-Based on the user message, respond with ONLY a JSON like this:
-{"function": "get_mastery", "name": "KALI YUGA", "tag": "PLUTO", "number": "1"}
+                    Based on the user message, respond with ONLY a JSON like this:
+                    {"function": "get_mastery", "name": "KALI YUGA", "tag": "PLUTO", "number": "1"}
 
-Available functions:
-- get_summoner : user asks about summoner level, account level, profile
-- get_mastery : user asks about most played champs, mastery, champion points, he also puts in a number meaning how much champion he wants to see (example : 3 is 3 most played champ, 5 is 5 most played champ and 1 is only his main)
+                    Available functions:
+                    - get_summoner : user asks about summoner level, account level, profile
+                    - get_mastery : user asks about most played champs, mastery, champion points, he also puts in a number meaning how much champion he wants to see (example : 3 is 3 most played champ, 5 is 5 most played champ and 1 is only his main)
 
-The name is everything BEFORE the # and the tag is everything AFTER the #.
-Example: "NOTORIOUS PIG#KING" -> name="NOTORIOUS PIG", tag="KING"
+                    The name is everything BEFORE the # and the tag is everything AFTER the #.
+                    Example: "NOTORIOUS PIG#KING" -> name="NOTORIOUS PIG", tag="KING"
 
-If no name/tag is mentioned use the defaults: name="KALI YUGA", tag="PLUTO"
-Respond with JSON only, no extra text."""
-                },
-                {
-                    "role": "user",
-                    "content": user_message
-                }
-            ],
-            "stream": False
-        }
-    )
+                    If no name/tag is mentioned use the defaults: name="KALI YUGA", tag="PLUTO"
+                    Respond with JSON only, no extra text."""
+                                    },
+                                    {
+                                        "role": "user",
+                                        "content": user_message
+                                    }
+                                ],
+                                "stream": False
+                            }
+                        )
 
-    #print("[DEBUG STATUS]", response.status_code)
-    #print("[DEBUG RAW]", response.text)  # .text not .json()
+    #print("[DEBUG]", response.status_code)
+    #print("[DEBUG]", response.text) 
     import json
     data = response.json()
     if "choices" not in data:
