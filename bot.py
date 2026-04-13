@@ -24,8 +24,6 @@ dotenv.load_dotenv()
 
 is_active:bool = False
 token:str = os.getenv("DISCORD_TOKEN")
-riot_id:str = ""
-input:str = ""
 
 default_intents = dis.Intents.default()
 default_intents.message_content = True
@@ -38,6 +36,8 @@ async def on_ready():
 
 @client.event
 async def on_message(message):
+    input:str = ""
+    riot_id:str = ""
     if message.content.startswith("!eliza") and not is_active:
         riot_id = message.content.split()[1]
         if not is_riot_id_valid(riot_id):
@@ -45,7 +45,12 @@ async def on_message(message):
             print("please enter a valid riot id")
             return
         is_active == True
+        await message.channel.send('ready to help')
         return
     input = message.content
-    await pykeapi.main()
+    print(message.content)
+    #input += " "
+    #input += riot_id
+    await message.channel.send(pykeapi.main_loop(user_input=message.content))
+
 client.run(token)
