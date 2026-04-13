@@ -1,9 +1,9 @@
 import asyncio
 import os
 import requests
-
+from pprint import pprint
 from dotenv import load_dotenv
-
+import json
 from pyke import Continent, DataDragon, Pyke, Region 
 
 load_dotenv()
@@ -52,7 +52,36 @@ async def get_summoner(name, tag) -> None:
         # Now that we have our summoner data we can get things like our profile icon id and summoner level
         # Which we cannot get with the account endpoint alone
         return f"{account['gameName']}#{account['tagLine']} is level {summoner['summonerLevel']}."
+    
 
+async def get_stats(name, tag, numberGames):
+    headers = {"X-Riot-Token": API_KEY}
+
+    url = f"https://europe.api.riotgames.com/riot/account/v1/accounts/by-riot-id/{name}/{tag}"
+    puuid = requests.get(url, headers=headers).json().get("puuid")
+    url = f"https://europe.api.riotgames.com/lol/match/v5/matches/by-puuid/{puuid}/ids?count={numberGames}"
+    matchs = requests.get(url, headers=headers).json()
+    stats = {}
+    for match_id in matchs:
+        url = f"https://europe.api.riotgames.com/lol/match/v5/matches/{match_id}"
+        data = requests.get(url, headers=headers).json()
+        if data.get("info").get("queueId") in [420, 440]:
+            for name in data.get("info").get("participants"):
+                if name.get('puuid') == puuid:
+                    if not name.get("championName") in stats.keys():
+                        if name.get("deaths") == 0:
+                            stats[name.get("championName")] = {"avg_kda": (name.get("kills")+ name.get("assists")), "nb_games": 1}
+                        else: 
+                            stats[name.get("championName")] = {"avg_kda": ( name.get("kills")+ name.get("assists")) / name.get("deaths") , "nb_games": 1}
+                    else:
+                        if name.get("deaths") == 0:
+                            stats[name.get("championName")]["avg_kda"] += (name.get("kills")+ name.get("assists"))
+                        else: 
+                            stats[name.get("championName")]["avg_kda"] += ( name.get("kills")+ name.get("assists")) / name.get("deaths")
+                        stats[name.get("championName")]["nb_games"] += 1
+    for statistics in stats.values():
+        statistics["avg_kda"] = statistics["avg_kda"] / statistics["nb_games"]
+    return {k: v for k, v in sorted(stats.items(), key=lambda item: (item[1]["nb_games"], item[1]["avg_kda"]), reverse=True)}
 
 
 
@@ -71,10 +100,13 @@ def route_user_input(user_message):
                     "content": """You are a League of Legends assistant router.
                     Based on the user message, respond with ONLY a JSON like this:
                     {"function": "get_mastery", "name": "KALI YUGA", "tag": "PLUTO", "number": "1"}
+                    or
+                    {"function": "get_stats", "name": "KALI YUGA", "tag": "PLUTO", "numberGames": "15"}
 
                     Available functions:
                     - get_summoner : user asks about summoner level, account level, profile
                     - get_mastery : user asks about most played champs, mastery, champion points, he also puts in a number meaning how much champion he wants to see (example : 3 is 3 most played champ, 5 is 5 most played champ and 1 is only his main)
+                    - get_stats : user asks about his average kda (kda = kills + assists / death) in the past specified number of games (numberGames). More the kda is high with more of games, the more he plays good the champion and he is really reliable on this champion, if no numberGames is specified, put 30 as default.
 
                     The name is everything BEFORE the # and the tag is everything AFTER the #.
                     Example: "NOTORIOUS PIG#KING" -> name="NOTORIOUS PIG", tag="KING"
@@ -91,9 +123,9 @@ def route_user_input(user_message):
                             }
                         )
 
-    #print("[DEBUG]", response.status_code)
-    #print("[DEBUG]", response.text) 
-    import json
+    print("[DEBUG]", response.status_code)
+    print("[DEBUG]", response.text) 
+
     data = response.json()
     if "choices" not in data:
         print("Router error:", data)
@@ -149,6 +181,9 @@ def main_loop():
             result = asyncio.run(get_summoner(decision["name"], decision["tag"]))
             send_to_ai(result, "Present this summoner profile information in a concise way, unless he specified his level or other specific info, in that case only tell the said info")
 
+        elif decision["function"] == "get_stats":
+            result = asyncio.run(get_stats(decision["name"], decision["tag"], decision["numberGames"]))
+            send_to_ai(result, f"Use only the dictionnary returned by the function(get_stats). Do NOT invent values, just tell to the user the resume (based on this fact : More the kda is high with more of games, 'the more he plays good the champion and he is really reliable on this champion , the user can play well several champions, with the resume say to the user the statistic to prove him' ) of the statistics his average of kda per champion for the last {decision["numberGames"]}")
         else:
             print("I didn't understand that.")
             continue
