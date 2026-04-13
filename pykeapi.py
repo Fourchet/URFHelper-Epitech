@@ -164,10 +164,11 @@ def send_to_ai(text, instruction="Present this League of Legends player informat
 
 def main_loop(user_input = None):
     print("LoL Coach ready! Ask me anything.")
-    while True and not user_input:
-        user_input = input("\nYou: ")
-        if user_input.lower() == "quit":
-            break
+    while True:
+        if user_input == None:
+            user_input = input("\nYou: ")
+            if user_input.lower() == "quit":
+                break
 
         # AI decides which function to call
         decision = route_user_input(user_input)
