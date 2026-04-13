@@ -79,7 +79,7 @@ def route_user_input(user_message):
                     The name is everything BEFORE the # and the tag is everything AFTER the #.
                     Example: "NOTORIOUS PIG#KING" -> name="NOTORIOUS PIG", tag="KING"
 
-                    If no name/tag is mentioned use the defaults: name="KALI YUGA", tag="PLUTO"
+                    If no name/tag is mentioned use the defaults: name="KALI YUGA", tag="PLUTO", YOU HAVE TO PUT IN THE DEFAULTS IF THE NAME ISNT SPECIFIED IN THE PROMPT, NEVER RETURN A JSON WITH MISSING INFO
                     Respond with JSON only, no extra text."""
                                     },
                                     {
