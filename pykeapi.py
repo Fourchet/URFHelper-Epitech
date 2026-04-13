@@ -155,8 +155,10 @@ def send_to_ai(text, instruction="Present this League of Legends player informat
     #print("\nAI RESULTS : :\n")
     if "choices" in data:
         print(data["choices"][0]["message"]["content"])
+        return data["choices"][0]["message"]["content"]
     else:
         print(data)
+        return data
 
 
 
@@ -183,7 +185,7 @@ def main_loop(user_input = None):
 
         elif decision["function"] == "get_stats":
             result = asyncio.run(get_stats(decision["name"], decision["tag"], decision["numberGames"]))
-            send_to_ai(result, f"Use only the dictionnary returned by the function(get_stats). Do NOT invent values, just tell to the user the resume (based on this fact : More the kda is high with more of games, 'the more he plays good the champion and he is really reliable on this champion , the user can play well several champions, with the resume say to the user the statistic to prove him' ) of the statistics his average of kda per champion for the last {decision["numberGames"]}")
+            send_to_ai(result, f"Use only the dictionnary returned by the function(get_stats). Do NOT invent values, just tell to the user the resume (based on this fact : 'More the kda is high with more of games, the more he plays good the champion and he is really reliable on this champion , the user can play well several champions, with the resume say to the user the statistic to prove him' ) of the statistics his average of kda per champion for the last {decision["numberGames"]}")
         else:
             print("I didn't understand that.")
             continue
