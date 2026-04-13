@@ -18,7 +18,7 @@ body {
 
 .head-vid {
     display:flex;
-    height: 1250px;
+    height: 1200px;
 }
 
 .head-gif {
@@ -79,7 +79,9 @@ body {
     font-family: league;
     font-size: 300%;
     color: #c8aa6e;
-    margin-left: 5%;
+    margin: 0 auto;
+    padding-top: 50px;
+    padding-left: 150px
 }
 
 .lp-gain {
@@ -92,17 +94,13 @@ body {
 }
 
 .ben-grid {
-    background-color: #43464b;
     font-family: league;
-    margin-left: 500px;
+    margin-left: 100px;
     margin-top: 150px;
 }
 
-.first-row-inf {
+.row-inf {
     display: flex;
-
-}
-
-.sec-row-inf {
-    display: flex;
+    justify-content: space-around;
+    padding-bottom: 2%;
 }
