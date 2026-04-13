@@ -65,7 +65,7 @@ async def get_stats(name, tag, numberGames):
     for match_id in matchs:
         url = f"https://europe.api.riotgames.com/lol/match/v5/matches/{match_id}"
         data = requests.get(url, headers=headers).json()
-        if data.get("info").get("queueId") in [420, 440]:
+        if data.get("info", {}).get("queueId") in [420, 440]:
             for name in data.get("info").get("participants"):
                 if name.get('puuid') == puuid:
                     if not name.get("championName") in stats.keys():
@@ -177,15 +177,15 @@ def main_loop(user_input = None):
         if decision["function"] == "get_mastery":
             result = asyncio.run(get_mastery(decision["name"], decision["tag"], decision["number"]))
             #print(result) #for debug only
-            send_to_ai(result, f"Tell this player his top {decision['number']} highest mastery champions, list all of them, be clear and concise:")
+            return send_to_ai(result, f"Tell this player his top {decision['number']} highest mastery champions, list all of them, be clear and concise:")
             
         elif decision["function"] == "get_summoner":
             result = asyncio.run(get_summoner(decision["name"], decision["tag"]))
-            send_to_ai(result, "Present this summoner profile information in a concise way, unless he specified his level or other specific info, in that case only tell the said info")
+            return send_to_ai(result, "Present this summoner profile information in a concise way, unless he specified his level or other specific info, in that case only tell the said info")
 
         elif decision["function"] == "get_stats":
             result = asyncio.run(get_stats(decision["name"], decision["tag"], decision["numberGames"]))
-            send_to_ai(result, f"Use only the dictionnary returned by the function(get_stats). Do NOT invent values, just tell to the user the resume (based on this fact : 'More the kda is high with more of games, the more he plays good the champion and he is really reliable on this champion , the user can play well several champions, with the resume say to the user the statistic to prove him' ) of the statistics his average of kda per champion for the last {decision["numberGames"]}")
+            return send_to_ai(result, f"Use only the dictionnary returned by the function(get_stats). Do NOT invent values, just tell to the user the resume (based on this fact : 'More the kda is high with more of games, the more he plays good the champion and he is really reliable on this champion , the user can play well several champions, with the resume say to the user the statistic to prove him' ) of the statistics his average of kda per champion for the last {decision["numberGames"]}")
         else:
             print("I didn't understand that.")
             continue
