@@ -25,8 +25,10 @@ company would want to use or buy, in order to improve or streamline their busine
 <!-- Screenshots -->
 ### :camera: Screenshots
 
+Chatbot Text-Based Interface
+
 <div align="center"> 
-  <img src="https://placehold.co/600x400?text=Your+Screenshot+here" alt="screenshot" />
+  <img src="screenshot-chatbot-TBI.png" alt="screenshot" />
 </div>
 
 <!-- TechStack -->
@@ -50,9 +52,7 @@ company would want to use or buy, in order to improve or streamline their busine
 <!-- Features -->
 ### :dart: Features
 
-- Feature 1
-- Feature 2
-- Feature 3
+- *
 
 <!-- Env Variables -->
 ### :key: Environment Variables
