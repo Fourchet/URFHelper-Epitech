@@ -28,7 +28,7 @@ company would want to use or buy, in order to improve or streamline their busine
 Chatbot Text-Based Interface
 
 <div align="center"> 
-  <img src="screenshot-chatbot-TBI.png" alt="screenshot" />
+  <img src="./public/screenshot-chatbot-TBI.png" alt="screenshot" />
 </div>
 
 <!-- TechStack -->
