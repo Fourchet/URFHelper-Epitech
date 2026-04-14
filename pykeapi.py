@@ -260,7 +260,7 @@ def main_loop(user_input_param = None):
         if state == True:
             user_input_param = None
             state = False
-        if user_input_param == None or user_input == None:
+        if user_input_param == None and user_input == None:
             user_input = input("\nYou: ")
             if user_input.lower() == "quit":
                 break
