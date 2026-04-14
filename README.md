@@ -29,7 +29,6 @@ company would want to use or buy, in order to improve or streamline their busine
   <img src="https://placehold.co/600x400?text=Your+Screenshot+here" alt="screenshot" />
 </div>
 
-
 <!-- TechStack -->
 ### :space_invader: Tech Stack
 
@@ -48,14 +47,12 @@ company would want to use or buy, in order to improve or streamline their busine
   </ul>
 </details>
 
-
 <!-- Features -->
 ### :dart: Features
 
 - Feature 1
 - Feature 2
 - Feature 3
-
 
 <!-- Env Variables -->
 ### :key: Environment Variables
@@ -73,6 +70,7 @@ To run this project, you will need to add the following environment variables to
 ### :bangbang: Prerequisites
 
 First, you need to install `LM Studio` and download the model `meta-llama-3.1-8b-instruct`. If you want to use the discord chatbot , you have to add the bot on your own discord server or/and you can talk to it in private message : `https://discord.com/oauth2/authorize?client_id=1491411191443099668`
+
 <!-- Run Locally -->
 ### :running: Run Locally
 
