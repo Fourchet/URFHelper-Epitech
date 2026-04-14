@@ -76,30 +76,65 @@ async def get_stats(name, tag, numberGames, champ=None):
         data = requests.get(url, headers=headers).json()
         if data.get("info", {}).get("queueId") in [420, 440]:
             for name in data.get("info").get("participants"):
-                if name.get('pu # Which we cannot get with the account endpoint aloneuid') == puuid:
-                    if not name.get("championName") in stats.keys():
-                        if name.get("deaths") == 0:
-                            stats[name.get("championName")] = {"avg_kda": (name.get("kills")+ name.get("assists")), "nb_games": 1}
-                        else: 
-                            stats[name.get("championName")] = {"avg_kda": ( name.get("kills")+ name.get("assists")) / name.get("deaths") , "nb_games": 1}
+                if name.get('puuid') == puuid:
+                    #pprint(name)
+                    champ = name.get("championName")
+                    kills = name.get("kills")
+                    deaths = name.get("deaths")
+                    assists = name.get("assists")
+                    win = name.get("win")
+                    if deaths == 0:
+                        kda = (kills + assists) 
+                    else :
+                        kda = (kills + assists) / deaths
+
+                    if champ not in stats.keys():
+                        stats[champ] = {"avg_kda": kda, "nb_games": 1, "wins": 1 if win else 0, "losses": 0 if win else 1}
                     else:
-                        if name.get("deaths") == 0:
-                            stats[name.get("championName")]["avg_kda"] += (name.get("kills")+ name.get("assists"))
-                        else: 
-                            stats[name.get("championName")]["avg_kda"] += ( name.get("kills")+ name.get("assists")) / name.get("deaths")
-                        stats[name.get("championName")]["nb_games"] += 1
+                        stats[champ]["avg_kda"] += kda
+                        stats[champ]["nb_games"] += 1
+                        stats[champ]["wins"] += 1 if win else 0
+                        stats[champ]["losses"] += 0 if win else 1
+
     for statistics in stats.values():
         statistics["avg_kda"] = statistics["avg_kda"] / statistics["nb_games"]
+
+    print(stats)
+    
+    total = statistics["wins"] + statistics["losses"]
+    if total > 0:
+        wr = statistics["wins"] / total
+    else:
+        wr = 0
+    statistics["winrate"] = f"{round(wr*100,1)}%"
     if champ != None:
         for k in list(stats.keys()):
             if k != champ:
                 del stats[k]
-    print(stats)
-    return {k: v for k, v in sorted(stats.items(), key=lambda item: (item[1]["nb_games"], item[1]["avg_kda"]), reverse=True)}
+    return {k: v for k, v in sorted(stats.items(), key=lambda item: (item[1]["nb_games"], item[1]["winrate"], item[1]["avg_kda"], ), reverse=True)}
 
 
+async def global_WR(name, tag):
+    headers = {"X-Riot-Token": API_KEY}
 
-        
+    url = f"https://europe.api.riotgames.com/riot/account/v1/accounts/by-riot-id/{name}/{tag}"
+    puuid = requests.get(url, headers=headers).json()["puuid"]
+
+    url = f"https://euw1.api.riotgames.com/lol/league/v4/entries/by-puuid/{puuid}"
+    ranked_data = requests.get(url, headers=headers).json()
+
+    results = {}
+    for mode in ranked_data:
+        wins = mode["wins"]
+        loses = mode["losses"]
+        total = wins + loses
+        if total > 0:
+            wr = wins / total
+        else:
+            wr = 0
+        results[mode["queueType"]] = {"wins": wins, "losses": loses, "wr": f"{round(wr*100,1)}%", "tier" : mode["tier"], "rank": mode["rank"]}
+    return results
+
 
 
 def route_user_input(user_message):
@@ -180,39 +215,81 @@ def send_to_ai(text, instruction="Present this League of Legends player informat
     #print("\nAI RESULTS : :\n")
     if "choices" in data:
         print(data["choices"][0]["message"]["content"])
+        main_loop()
     else:
         print(data)
+        main_loop()
 
 
 
-def main_loop():
-    print("LoL Coach ready! Ask me anything.")
-    while True:
-        user_input = input("\nYou: ")
-        if user_input.lower() == "quit":
-            break
+def header():
+    print("""⠀⠀⠀⠀⠀⠀⠰⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠘⢿⣿⣆⠀⠀⠀⠀⠀⠀⠀⠀⠈⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠈⢻⣿⣇⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣤⣶⣤⣤⣤⣤⣄⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⠛⠛⠛⠛⠻⠿⠿⣿⣿⣷⣦⣄⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡀⣀⠀⠀⠀⠀⠀⠀⠈⠙⠻⠿⣿⣷⣦⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⣠⣾⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⣿⣿⣿⣿⣷⣶⣦⣀⡀⠀⠀⠈⠛⢿⣿⣶⣄⠀⠀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⢀⣾⣿⡿⠋⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡐⢆⠲⣈⠭⣉⠛⠿⢿⣿⣷⣤⡀⠀⠀⠙⢿⣿⣧⡀⠀⠀⠀⠀⠀
+⠀⠀⠀⠀⣰⣿⡿⠋⠀⠀⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡜⣌⠳⣌⠲⣡⢋⡜⢢⢍⠻⢿⣿⣷⣄⠀⠀⠙⣿⣿⣆⠀⠀⠀⠀
+⠀⠀⠀⣰⣿⡿⠁⠀⠀⣴⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡒⣌⠳⣌⠓⢦⠓⡜⢣⢎⢣⡃⢟⢿⣿⣦⠀⠀⠈⢻⣿⣆⠀⠀⠀
+⠀⠀⣸⣿⡿⠀⠀⢀⣾⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡱⣊⠵⣊⡝⢎⡹⡜⢣⢎⡳⢜⡣⢎⣻⣿⣷⡀⠀⠈⢿⣿⣇⠀⠀
+⠀⢠⣿⣿⠃⠀⠀⣾⣿⢏⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡱⣍⢮⡑⣎⠧⣓⡜⣣⠞⡜⣬⢱⢫⡔⣻⣿⣧⡀⠀⠈⣿⣿⡄⠀
+⠀⣼⣿⡟⠀⠀⣸⣿⡿⣸⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡱⢎⠶⣙⢦⡛⡴⣙⢦⡛⡜⢦⣋⠶⡹⣔⣻⣿⣇⠀⠀⢸⣿⣷⠀
+⢀⣿⣿⠅⠀⠀⣿⣿⣇⢳⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⠵⣋⡞⡱⣎⠵⣣⠝⣦⢹⡜⣣⢎⡳⢵⢪⡼⣿⣿⡀⠀⠈⣿⣿⡀
+⠈⣿⣿⠀⠀⠀⣿⣿⢬⢳⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣋⢶⡩⢗⡜⣣⢧⡛⡴⣓⠮⣕⢮⠳⡭⢖⡳⣿⣿⡅⠀⠀⣿⣿⠆
+⠰⣿⣿⡀⠀⠀⣿⣿⣎⢳⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡱⢎⡵⢫⠼⡱⢎⡵⢣⡝⡺⡜⣎⢳⡙⢮⣱⣿⣿⠂⠀⠀⣿⣿⠅
+⠀⣿⣿⡆⠀⠀⣿⣿⣎⢳⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣱⢫⡜⣣⢏⡵⢫⡜⣣⢞⡱⡹⣌⢧⡙⢧⢺⣿⡿⠀⠀⢸⣿⡿⠀
+⠀⢹⣿⣿⠀⠀⠘⣿⣿⣪⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⢆⡳⣜⡱⢎⡜⣣⢞⡱⢎⡵⠳⡜⢦⡛⣼⣿⣿⠇⠀⠀⣾⣿⡟⠀
+⠀⠀⣿⣿⣇⠀⠀⠹⣿⣷⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⢎⠵⣪⢜⢣⠞⣡⢎⡵⢋⡴⢫⡜⡣⣝⣾⣿⠟⠀⠀⣰⣿⡿⠀⠀
+⠀⠀⠈⢿⣿⡄⠀⠀⠹⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⠎⡵⢢⢫⡜⢎⡵⢊⠶⣩⢒⣇⡚⣵⣿⣿⠏⠀⠀⣠⣿⣿⠃⠀⠀
+⠀⠀⠀⠘⢿⣿⣤⠀⠀⠈⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡹⢜⣣⠳⡜⣣⠞⣩⠞⣡⠳⣼⣾⣿⡿⠁⠀⠀⣴⣿⡿⠁⠀⠀⠀
+⠀⠀⠀⠀⠈⠻⣿⣧⣀⠠⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣼⣧⣶⣽⣼⣵⣮⣵⣯⣶⣿⣿⣿⣯⣤⣤⣤⣾⣿⣿⣥⣤⣤⣄⡀
+⠀⠀⠀⠀⠀⠀⠘⢿⣿⣧⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⣿⣿⣿⠟⠁
+⠀⠀⠀⠀⠀⠀⠀⠀⠉⣻⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣴⣿⠿⠋⠀⠀
+⠀⠀⠀⠀⠀⠀⠀⢀⣾⣿⡿⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣴⣿⡿⠋⠀⠀⠀⠀
+⠀⠀⠀⠀⠀⠀⠰⣾⣟⣾⣽⣻⣟⣿⣻⣟⣿⣻⣟⣿⣻⣟⣿⣻⣟⣿⣻⣟⣿⣻⣟⣿⣻⣟⣿⣻⣟⡿⣿⣻⠝⠁⠀⠀⠀⠀⠀""")
+    
+    print("\n\n LoL Coach ready! Ask me anything :")
+    
+    
+def main_loop(user_input_param = None):
+    a = True
+    while a == True:
+        user_input = None
+        state = False
+        if state == True:
+            user_input_param = None
+            state = False
+        if user_input_param == None or user_input == None:
+            user_input = input("\nYou: ")
+            if user_input.lower() == "quit":
+                break
 
         # AI decides which function to call
-        decision = route_user_input(user_input)
+        if user_input != None and user_input_param == None:
+            decision = route_user_input(user_input)
+        elif user_input_param != None and user_input == None:
+            decision = route_user_input(user_input_param)
+        state = True
         #print(f"[DEBUG] AI decided: {decision}")
 
         # Execute the right function depending on situation
         
         if decision["function"] == "get_general":
-            send_to_ai(decision["question"], "You are a League of Legends coach. Answer this question clearly and helpfully:")
+            return send_to_ai(decision["question"], "You are a League of Legends coach. Answer this question clearly and helpfully:")
         
         if decision["function"] == "get_mastery":
             result = asyncio.run(get_mastery(decision["name"], decision["tag"], decision["number"]))
             #print(result) #for debug only
-            send_to_ai(result, f"Tell this player his top {decision['number']} highest mastery champions, list all of them, be clear and concise:")
+            return send_to_ai(result, f"Tell this player his top {decision['number']} highest mastery champions, list all of them, be clear and concise:")
             
         elif decision["function"] == "get_summoner":
             result = asyncio.run(get_summoner(decision["name"], decision["tag"]))
-            send_to_ai(result, "Present this summoner profile information in a concise way, unless he specified his level or other specific info, in that case only tell the said info")
+            return send_to_ai(result, "Present this summoner profile information in a concise way, unless he specified his level or other specific info, in that case only tell the said info")
 
         elif decision["function"] == "get_stats":
             result = asyncio.run(get_stats(decision["name"], decision["tag"], decision["numberGames"], decision["champ"]))
-            send_to_ai(result, f"Use only the dictionnary returned by the function(get_stats). Do NOT invent values, just tell to the user the resume (based on this fact : More the kda is high with more of games, 'the more he plays good the champion and he is really reliable on this champion , the user can play well several champions, with the resume say to the user the statistic to prove him' ) of the statistics his average of kda per champion for the last {decision["numberGames"]}, if the champ is specified only give him his kd for this champ and ignore all others, never return any code")
+            return send_to_ai(result, f"Use only the dictionnary returned by the function(get_stats). Do NOT invent values, just tell to the user the resume (based on this fact : More the kda is high with more of games, 'the more he plays good the champion and he is really reliable on this champion , the user can play well several champions, with the resume say to the user the statistic to prove him' ) of the statistics his average of kda per champion for the last {decision["numberGames"]}, if the champ is specified only give him his kd for this champ and ignore all others, never return any code")
 
         elif decision["function"] == "get_matchup":
             champ = decision.get("champion")
@@ -223,11 +300,17 @@ def main_loop():
                     instruction = f"The user wants to play AS {champ}. Using ONLY the handbook data below, tell them: 1) their STRENGTHS (how to carry), 2) their PATHING. Do NOT mention weaknesses or how to counter {champ}. Be concise:"
                 else:
                     instruction = f"The user wants to play AGAINST {champ}. Using ONLY the handbook data below, tell them: 1) {champ}'s WEAKNESSES (how to beat them), 2) how to exploit their pathing. Do NOT mention {champ}'s strengths. Be concise:"
-                send_to_ai(str(data), instruction)
+                return send_to_ai(str(data), instruction)
             else:
                 print(f"No data found for {champ}")
+                return f"No data found for {champ}"
 
+        else:
+            print("I didn't understand that.")
+            return "I didn't understand that."
+    a = False
 
         
 if __name__ == "__main__":
+    header()
     main_loop()
