@@ -126,6 +126,9 @@ def main_loop(user_input_param = None):
         #print(f"[DEBUG] AI decided: {decision}")
 
         # Execute the right function depending on situation
+        if decision.get("name") == None or decision.get("tag") == None:
+            defaultname = decision["name"]
+            defaulttag = decision["tag"]
         
         if decision["function"] == "get_general":
             return send_to_ai(decision["question"], "You are a League of Legends coach. Answer this question clearly and helpfully:")
@@ -140,7 +143,7 @@ def main_loop(user_input_param = None):
             return send_to_ai(result, "Present this summoner profile information in a concise way, unless he specified his level or other specific info, in that case only tell the said info")
 
         elif decision["function"] == "get_stats":
-            result = asyncio.run(get_stats(decision["name"], decision["tag"], decision["numberGames"], decision["champ"]))
+            result = asyncio.run(get_stats(decision["name"], decision["tag"], decision["numberGames"], decision.get("champ")))
             return send_to_ai(result, f"Use only the dictionnary returned by the function(get_stats). Do NOT invent values, just tell to the user the resume (based on this fact : More the kda is high with more of games, 'the more he plays good the champion and he is really reliable on this champion , the user can play well several champions, with the resume say to the user the statistic to prove him' ) of the statistics his average of kda per champion for the last {decision["numberGames"]}, if the champ is specified only give him his kd for this champ and ignore all others, never return any code")
 
         elif decision["function"] == "get_matchup":
