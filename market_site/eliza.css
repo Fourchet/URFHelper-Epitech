@@ -11,8 +11,11 @@
 }
 
 body {
-    --bckgd-color: #000040;
+    --primary-color: #6c30c4;
     --lol-text: #c8aa6e;
+    --secondary-color: #311675;
+    --tertiary-color: #a786da;
+    --text-color: #dcd5e7;
     background-color: black;
 }
 
@@ -35,6 +38,7 @@ body {
 .head-text {
     position: absolute;
     width: 500px;
+    color: var(--text-color);
     z-index: 1;
     top: 400px;
     left: 38%;
@@ -46,8 +50,8 @@ body {
 }
 
 .announce-txt {
-    background-color: var(--bckgd-color);
-    color: white;
+    background-color: var(--secondary-color);
+    color: var(--text-color);
     border-radius: 7%;
     width: 100%;
     height: 250px;
@@ -55,9 +59,9 @@ body {
 }
 
 .get-btn {
-    background-color: black;
+    background-color: var(--primary-color);
     border: none;
-    color: white;
+    color: var(--text-color);
     padding: 15px 32px;
     text-align: center;
     text-decoration: none;
@@ -78,14 +82,15 @@ body {
 .ben-title {
     font-family: league;
     font-size: 300%;
-    color: #c8aa6e;
+    color: var(--text-color);
     margin: 0 auto;
-    padding-top: 50px;
-    padding-left: 150px
+    padding-top: 0px;
+    padding-left: 150px;
+    padding-bottom: 100px;
 }
 
-.lp-gain {
-    color: white;
+.benefits {
+    color: var(--text-color);
     font-family: league;
     font-size: 50px;
     text-align: center;
@@ -96,11 +101,20 @@ body {
 .ben-grid {
     font-family: league;
     margin-left: 100px;
-    margin-top: 150px;
+    margin-top: 80px;
 }
 
-.row-inf {
+.row-sup {
     display: flex;
     justify-content: space-around;
     padding-bottom: 2%;
+}
+
+.row-inf {
+    justify-content: center;
+}
+
+.faq {
+    background-color: var(--secondary-color);
+    width: 100%;
 }
