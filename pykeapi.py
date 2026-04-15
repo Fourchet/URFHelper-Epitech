@@ -6,135 +6,15 @@ from dotenv import load_dotenv
 import json
 from pyke import Continent, DataDragon, Pyke, Region 
 
-load_dotenv()
-API_KEY = os.getenv("RIOT_API_KEY")
+#function imports
 
-with open("jungle_handbook.json") as f:
-    JUNGLE_HANDBOOK = json.load(f)
+from functions.champion_info import get_champion_info
+from functions.global_stats import global_WR
+from functions.mastery import get_mastery
+from functions.stats import get_stats
+from functions.summoner import get_summoner
 
-
-def get_champion_info(champion_name):
-    for entry in JUNGLE_HANDBOOK:
-        if entry["champion"].lower() == champion_name.lower():
-            return entry
-    return None
-    
-async def get_mastery(name, tag, number):
-    async with (
-        Pyke(API_KEY, print_url=True) as api,
-        DataDragon(print_url=True) as ddragon,
-    ):
-        account = await api.account.by_riot_id(Continent.EUROPE, name, tag)
-        masteries = await api.champion_mastery.masteries_by_puuid(Region.EUW, account["puuid"])
-        champions = await ddragon.champion.get_all("en_GB")
-
-        result = []
-        result.append(f"Player: {name}#{tag}")
-
-        for mastery in masteries[:int(number)]:
-            for champion_name, champion_data in champions["data"].items():
-                if int(champion_data["key"]) == mastery["championId"]:
-                    print(f"Champion Name: {champion_name}")
-                    result.append(f"Champion Name: {champion_name}")
-
-            #print(f"Champion ID: {mastery['championId']}")
-            #print(f"Champion Level: {mastery['championLevel']}")
-            #print(f"Champion Points: {mastery['championPoints']}")
-            result.append(f"Champion Level: {mastery['championLevel']} | Champion Points: {mastery['championPoints']}")
-            #print("-" * 50)
-
-        score = await api.champion_mastery.score_by_puuid(Region.EUW, account["puuid"])
-        result.append(f"Total mastery score: {score}")
-
-        return "\n".join(result) 
-
-
-
-async def get_summoner(name, tag) -> None:
-    async with Pyke(API_KEY) as api:
-        # Get the uuid (basically id for game/player)
-        account = await api.account.by_riot_id(Continent.EUROPE, name, tag)
-
-        # Now we can get our summoner data
-        summoner = await api.summoner.by_puuid(Region.EUW, account["puuid"])
-
-        # Now that we have our summoner data we can get things like our profile icon id and summoner level
-       
-        return f"{account['gameName']}#{account['tagLine']} is level {summoner['summonerLevel']}."
-    
-
-async def get_stats(name, tag, numberGames, champ=None):
-    headers = {"X-Riot-Token": API_KEY}
-
-    url = f"https://europe.api.riotgames.com/riot/account/v1/accounts/by-riot-id/{name}/{tag}"
-    puuid = requests.get(url, headers=headers).json().get("puuid")
-    url = f"https://europe.api.riotgames.com/lol/match/v5/matches/by-puuid/{puuid}/ids?count={numberGames}"
-    matchs = requests.get(url, headers=headers).json()
-    stats = {}
-    for match_id in matchs:
-        url = f"https://europe.api.riotgames.com/lol/match/v5/matches/{match_id}"
-        data = requests.get(url, headers=headers).json()
-        if data.get("info", {}).get("queueId") in [420, 440]:
-            for name in data.get("info").get("participants"):
-                if name.get('puuid') == puuid:
-                    #pprint(name)
-                    champ = name.get("championName")
-                    kills = name.get("kills")
-                    deaths = name.get("deaths")
-                    assists = name.get("assists")
-                    win = name.get("win")
-                    if deaths == 0:
-                        kda = (kills + assists) 
-                    else :
-                        kda = (kills + assists) / deaths
-
-                    if champ not in stats.keys():
-                        stats[champ] = {"avg_kda": kda, "nb_games": 1, "wins": 1 if win else 0, "losses": 0 if win else 1}
-                    else:
-                        stats[champ]["avg_kda"] += kda
-                        stats[champ]["nb_games"] += 1
-                        stats[champ]["wins"] += 1 if win else 0
-                        stats[champ]["losses"] += 0 if win else 1
-
-    for statistics in stats.values():
-        statistics["avg_kda"] = statistics["avg_kda"] / statistics["nb_games"]
-
-    print(stats)
-    
-    total = statistics["wins"] + statistics["losses"]
-    if total > 0:
-        wr = statistics["wins"] / total
-    else:
-        wr = 0
-    statistics["winrate"] = f"{round(wr*100,1)}%"
-    if champ != None:
-        for k in list(stats.keys()):
-            if k != champ:
-                del stats[k]
-    return {k: v for k, v in sorted(stats.items(), key=lambda item: (item[1]["nb_games"], item[1]["winrate"], item[1]["avg_kda"], ), reverse=True)}
-
-
-async def global_WR(name, tag):
-    headers = {"X-Riot-Token": API_KEY}
-
-    url = f"https://europe.api.riotgames.com/riot/account/v1/accounts/by-riot-id/{name}/{tag}"
-    puuid = requests.get(url, headers=headers).json()["puuid"]
-
-    url = f"https://euw1.api.riotgames.com/lol/league/v4/entries/by-puuid/{puuid}"
-    ranked_data = requests.get(url, headers=headers).json()
-
-    results = {}
-    for mode in ranked_data:
-        wins = mode["wins"]
-        loses = mode["losses"]
-        total = wins + loses
-        if total > 0:
-            wr = wins / total
-        else:
-            wr = 0
-        results[mode["queueType"]] = {"wins": wins, "losses": loses, "wr": f"{round(wr*100,1)}%", "tier" : mode["tier"], "rank": mode["rank"]}
-    return results
-
+from functions.TBI.header import header
 
 
 def route_user_input(user_message):
@@ -221,35 +101,6 @@ def send_to_ai(text, instruction="Present this League of Legends player informat
         main_loop()
 
 
-
-def header():
-    print("""⠀⠀⠀⠀⠀⠀⠰⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠘⢿⣿⣆⠀⠀⠀⠀⠀⠀⠀⠀⠈⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠈⢻⣿⣇⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣤⣶⣤⣤⣤⣤⣄⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⠛⠛⠛⠛⠻⠿⠿⣿⣿⣷⣦⣄⣀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡀⣀⠀⠀⠀⠀⠀⠀⠈⠙⠻⠿⣿⣷⣦⡀⠀⠀⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⣠⣾⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⣿⣿⣿⣿⣷⣶⣦⣀⡀⠀⠀⠈⠛⢿⣿⣶⣄⠀⠀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⢀⣾⣿⡿⠋⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡐⢆⠲⣈⠭⣉⠛⠿⢿⣿⣷⣤⡀⠀⠀⠙⢿⣿⣧⡀⠀⠀⠀⠀⠀
-⠀⠀⠀⠀⣰⣿⡿⠋⠀⠀⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡜⣌⠳⣌⠲⣡⢋⡜⢢⢍⠻⢿⣿⣷⣄⠀⠀⠙⣿⣿⣆⠀⠀⠀⠀
-⠀⠀⠀⣰⣿⡿⠁⠀⠀⣴⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡒⣌⠳⣌⠓⢦⠓⡜⢣⢎⢣⡃⢟⢿⣿⣦⠀⠀⠈⢻⣿⣆⠀⠀⠀
-⠀⠀⣸⣿⡿⠀⠀⢀⣾⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡱⣊⠵⣊⡝⢎⡹⡜⢣⢎⡳⢜⡣⢎⣻⣿⣷⡀⠀⠈⢿⣿⣇⠀⠀
-⠀⢠⣿⣿⠃⠀⠀⣾⣿⢏⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡱⣍⢮⡑⣎⠧⣓⡜⣣⠞⡜⣬⢱⢫⡔⣻⣿⣧⡀⠀⠈⣿⣿⡄⠀
-⠀⣼⣿⡟⠀⠀⣸⣿⡿⣸⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡱⢎⠶⣙⢦⡛⡴⣙⢦⡛⡜⢦⣋⠶⡹⣔⣻⣿⣇⠀⠀⢸⣿⣷⠀
-⢀⣿⣿⠅⠀⠀⣿⣿⣇⢳⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⠵⣋⡞⡱⣎⠵⣣⠝⣦⢹⡜⣣⢎⡳⢵⢪⡼⣿⣿⡀⠀⠈⣿⣿⡀
-⠈⣿⣿⠀⠀⠀⣿⣿⢬⢳⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣋⢶⡩⢗⡜⣣⢧⡛⡴⣓⠮⣕⢮⠳⡭⢖⡳⣿⣿⡅⠀⠀⣿⣿⠆
-⠰⣿⣿⡀⠀⠀⣿⣿⣎⢳⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡱⢎⡵⢫⠼⡱⢎⡵⢣⡝⡺⡜⣎⢳⡙⢮⣱⣿⣿⠂⠀⠀⣿⣿⠅
-⠀⣿⣿⡆⠀⠀⣿⣿⣎⢳⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣱⢫⡜⣣⢏⡵⢫⡜⣣⢞⡱⡹⣌⢧⡙⢧⢺⣿⡿⠀⠀⢸⣿⡿⠀
-⠀⢹⣿⣿⠀⠀⠘⣿⣿⣪⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⢆⡳⣜⡱⢎⡜⣣⢞⡱⢎⡵⠳⡜⢦⡛⣼⣿⣿⠇⠀⠀⣾⣿⡟⠀
-⠀⠀⣿⣿⣇⠀⠀⠹⣿⣷⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⢎⠵⣪⢜⢣⠞⣡⢎⡵⢋⡴⢫⡜⡣⣝⣾⣿⠟⠀⠀⣰⣿⡿⠀⠀
-⠀⠀⠈⢿⣿⡄⠀⠀⠹⣿⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⠎⡵⢢⢫⡜⢎⡵⢊⠶⣩⢒⣇⡚⣵⣿⣿⠏⠀⠀⣠⣿⣿⠃⠀⠀
-⠀⠀⠀⠘⢿⣿⣤⠀⠀⠈⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⡹⢜⣣⠳⡜⣣⠞⣩⠞⣡⠳⣼⣾⣿⡿⠁⠀⠀⣴⣿⡿⠁⠀⠀⠀
-⠀⠀⠀⠀⠈⠻⣿⣧⣀⠠⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⣿⣿⣼⣧⣶⣽⣼⣵⣮⣵⣯⣶⣿⣿⣿⣯⣤⣤⣤⣾⣿⣿⣥⣤⣤⣄⡀
-⠀⠀⠀⠀⠀⠀⠘⢿⣿⣧⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⠛⣿⣿⣿⠟⠁
-⠀⠀⠀⠀⠀⠀⠀⠀⠉⣻⣿⣿⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢀⣴⣿⠿⠋⠀⠀
-⠀⠀⠀⠀⠀⠀⠀⢀⣾⣿⡿⠃⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣴⣿⡿⠋⠀⠀⠀⠀
-⠀⠀⠀⠀⠀⠀⠰⣾⣟⣾⣽⣻⣟⣿⣻⣟⣿⣻⣟⣿⣻⣟⣿⣻⣟⣿⣻⣟⣿⣻⣟⣿⣻⣟⣿⣻⣟⡿⣿⣻⠝⠁⠀⠀⠀⠀⠀""")
-    
-    print("\n\n LoL Coach ready! Ask me anything :")
     
     
 def main_loop(user_input_param = None):
