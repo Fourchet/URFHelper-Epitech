@@ -25,11 +25,11 @@ def route_user_input(user_message):
                     "role": "system",
                     "content": """You are a League of Legends assistant router.
                     Based on the user message, respond with ONLY a JSON like this UNLESS the question has NOTHING TO DO WITH LEAGUE, IN THAT CASE RETURN AN EMPTY JSON:
-                    {"function": "get_mastery", "name": "KALI YUGA", "tag": "PLUTO", "number": "1"} (note that KALI YUGA PLUTO is just for example)
+                    {"function": "get_mastery", "name": "KALI YUGA", "tag": "PLUTO", "number": "1"} (use this is the user mentions "points", "most played champ" etc.)
                     or
-                    {"function": "get_stats", "name": "KALI YUGA", "tag": "PLUTO", "numberGames": "15", "champ": "Rengar}
+                    {"function": "get_stats", "name": "KALI YUGA", "tag": "PLUTO", "numberGames": "15", "champ": "Rengar} (use this if the user mentions "stats", "kda" etc.)
                     
-                    the user will probably state his ingame name at first, if for example he says "hey im Bob#EUW what is my level ?" the json you'll need to create will be : {"function": "get_summoner", "name": "Bob", "tag": "EUW"}, if he then asks a question without specifying his name+tag again you NEED to REMEMBER what name+tag he had -> "what about my stats on the last 15 games", you will return {"function": "get_summoner", "name": "Bob", "tag": "EUW", "numberGames": "25"} 
+                    
                     Available functions:
                     - get_summoner : user asks about summoner level, account level, profile
                     - get_mastery : user asks about most played champs, mastery, champion points, he also puts in a number meaning how much champion he wants to see (example : 3 is 3 most played champ, 5 is 5 most played champ and 1 is only his main)
@@ -49,7 +49,7 @@ def route_user_input(user_message):
                     
                     
 
-                    If no name/tag is mentioned use the name/tag the user specified in earlier queries, basically IF A NAME WAS PREVIOUSLY MENTIONNED AS THE USER NAME, USE THAT ONE, YOU HAVE TO PUT IN BOTH A NAME AND THE TAG IN THE JSON, NEVER RETURN A JSON WITH MISSING INFO. IF NO NAME IS EVER SPECIFIED, USE THE get_general FUNCTION TO TELL HIM SOMETHING LIKE THAT "Hey I didnt catch your name".
+                    YOU HAVE TO PUT BOTH A NAME AND A TAG IN THE JSON, NEVER RETURN A JSON WITH MISSING INFO.
                     Respond with JSON only, no extra text."""
                                     },
                                     {
@@ -99,7 +99,8 @@ def send_to_ai(text, instruction="Present this League of Legends player informat
         main_loop()
 
 
-    
+defaultname = "KALI YUGA"
+defaulttag = "PLUTO"
     
 def main_loop(user_input_param = None):
     a = True
@@ -123,25 +124,30 @@ def main_loop(user_input_param = None):
         #print(f"[DEBUG] AI decided: {decision}")
 
         # Execute the right function depending on situation
-        if decision.get("name") == None or decision.get("tag") == None:
+        global defaultname, defaulttag
+
+        print("THATS MY NAME ==="+defaulttag, defaultname)
+        if decision.get("name") and decision.get("tag"):
             defaultname = decision["name"]
             defaulttag = decision["tag"]
+            print("THATS MY NEW NAME ==="+defaulttag, defaultname)
+
         
         if decision["function"] == "get_general":
             return send_to_ai(decision["question"], "You are a League of Legends coach. Answer this question clearly and helpfully:")
         
         if decision["function"] == "get_mastery":
-            result = asyncio.run(get_mastery(decision["name"], decision["tag"], decision["number"]))
+            result = asyncio.run(get_mastery(defaultname, defaulttag, decision.get("number", "10")))
             #print(result) #for debug only
-            return send_to_ai(result, f"Tell this player his top {decision['number']} highest mastery champions, list all of them, be clear and concise:")
+            return send_to_ai(result, f"Tell this player his top {decision.get('number', "10")} highest mastery champions, list all of them, be clear and concise:")
             
         elif decision["function"] == "get_summoner":
-            result = asyncio.run(get_summoner(decision["name"], decision["tag"]))
+            result = asyncio.run(get_summoner(defaultname, defaulttag))
             return send_to_ai(result, "Present this summoner profile information in a concise way, unless he specified his level or other specific info, in that case only tell the said info")
 
         elif decision["function"] == "get_stats":
-            result = asyncio.run(get_stats(decision["name"], decision["tag"], decision["numberGames"], decision.get("champ")))
-            return send_to_ai(result, f"Use only the dictionnary returned by the function(get_stats). Do NOT invent values, just tell to the user the resume (based on this fact : More the kda is high with more of games, 'the more he plays good the champion and he is really reliable on this champion , the user can play well several champions, with the resume say to the user the statistic to prove him' ) of the statistics his average of kda per champion for the last {decision["numberGames"]}, if the champ is specified only give him his kd for this champ and ignore all others, never return any code")
+            result = asyncio.run(get_stats(defaultname, defaulttag, decision.get("numberGames", "15"), decision.get("champ")))
+            return send_to_ai(result, f"Use only the dictionnary returned by the function(get_stats). Do NOT invent values, just tell to the user the resume (based on this fact : More the kda is high with more of games, 'the more he plays good the champion and he is really reliable on this champion , the user can play well several champions, with the resume say to the user the statistic to prove him' ) of the statistics his average of kda per champion for the last {decision.get("numberGames")}, if the champ is specified only give him his kd for this champ and ignore all others, never return any code")
 
         elif decision["function"] == "get_matchup":
             champ = decision.get("champion")
@@ -166,3 +172,4 @@ def main_loop(user_input_param = None):
 if __name__ == "__main__":
     header()
     main_loop()
+    
