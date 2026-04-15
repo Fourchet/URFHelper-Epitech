@@ -25,10 +25,11 @@ def route_user_input(user_message):
                     "role": "system",
                     "content": """You are a League of Legends assistant router.
                     Based on the user message, respond with ONLY a JSON like this UNLESS the question has NOTHING TO DO WITH LEAGUE, IN THAT CASE RETURN AN EMPTY JSON:
-                    {"function": "get_mastery", "name": "KALI YUGA", "tag": "PLUTO", "number": "1"}
+                    {"function": "get_mastery", "name": "KALI YUGA", "tag": "PLUTO", "number": "1"} (note that KALI YUGA PLUTO is just for example)
                     or
                     {"function": "get_stats", "name": "KALI YUGA", "tag": "PLUTO", "numberGames": "15", "champ": "Rengar}
-
+                    
+                    the user will probably state his ingame name at first, if for example he says "hey im Bob#EUW what is my level ?" the json you'll need to create will be : {"function": "get_summoner", "name": "Bob", "tag": "EUW"}, if he then asks a question without specifying his name+tag again you NEED to REMEMBER what name+tag he had -> "what about my stats on the last 15 games", you will return {"function": "get_summoner", "name": "Bob", "tag": "EUW", "numberGames": "25"} 
                     Available functions:
                     - get_summoner : user asks about summoner level, account level, profile
                     - get_mastery : user asks about most played champs, mastery, champion points, he also puts in a number meaning how much champion he wants to see (example : 3 is 3 most played champ, 5 is 5 most played champ and 1 is only his main)
@@ -48,7 +49,7 @@ def route_user_input(user_message):
                     
                     
 
-                    If no name/tag is mentioned use the defaults: name="KALI YUGA", tag="PLUTO", YOU HAVE TO PUT IN THE DEFAULTS IF THE NAME ISNT SPECIFIED IN THE PROMPT, NEVER RETURN A JSON WITH MISSING INFO
+                    If no name/tag is mentioned use the name/tag the user specified in earlier queries, basically IF A NAME WAS PREVIOUSLY MENTIONNED AS THE USER NAME, USE THAT ONE, YOU HAVE TO PUT IN BOTH A NAME AND THE TAG IN THE JSON, NEVER RETURN A JSON WITH MISSING INFO. IF NO NAME IS EVER SPECIFIED, USE THE get_general FUNCTION TO TELL HIM SOMETHING LIKE THAT "Hey I didnt catch your name".
                     Respond with JSON only, no extra text."""
                                     },
                                     {
