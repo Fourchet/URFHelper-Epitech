@@ -1,10 +1,7 @@
 import asyncio
 import os
 import requests
-from pprint import pprint
-from dotenv import load_dotenv
 import json
-from pyke import Continent, DataDragon, Pyke, Region 
 
 #function imports
 
