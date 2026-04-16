@@ -3,4 +3,4 @@ __pycache__/
 apitesting.py
 path/
 .env
-
+venv/
