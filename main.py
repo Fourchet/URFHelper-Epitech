@@ -46,6 +46,9 @@ async def route_user_input(user_message):
                         "how do i play Lee Sin?" -> {"function": "get_matchup", "champion": "Lee Sin", "mode": "as"}
                         BE CAREFUL ON THIS : WHAT DO I DO AGAINST HECARIM -> SHOW HECARIM WEAKNESSES versus WHAT DO I DO AS HECARIM -> SHOW HECARIM STRENGHTS
 
+                        If you cannot answer due to safety, you MUST still return:
+                        {"function": "blocked"}
+
                         The name is everything BEFORE the # and the tag is everything AFTER the #.
                         Example: "NOTORIOUS PIG#KING" -> name="NOTORIOUS PIG", tag="KING"
                         
@@ -120,6 +123,9 @@ async def main_loop(user_input = None):
             raise ValueError("No user input")
     except Exception as e:
         return e
+
+    if decision.get("function") == "blocked":
+        return "I cannot answer this request. I cannot provide information or guidance on illegal, harmful activities or something not ethical"
 
     #print(f"[DEBUG] AI decided: {decision}")
 
