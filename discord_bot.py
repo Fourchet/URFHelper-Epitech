@@ -45,7 +45,7 @@ async def eliza(ctx, *,arg):
         return await ctx.send("Please enter a valid Riot ID")
     global is_active
     is_active = True
-    await ctx.send(f"Hey {riot_id} , I'm Urf Helper ! Ask me anything with the command `!ask <your question>` and I will answer you :")
+    await ctx.send(f"Hey {riot_id} , I'm URFHelper ! Ask me anything with the command `!ask <your question>` and I will answer you :")
     return
 
 @bot.command()
