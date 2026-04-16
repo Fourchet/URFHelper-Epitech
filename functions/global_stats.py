@@ -24,4 +24,5 @@ async def global_WR(name, tag):
         else:
             wr = 0
         results[mode["queueType"]] = {"wins": wins, "losses": loses, "wr": f"{round(wr*100,1)}%", "tier" : mode["tier"], "rank": mode["rank"]}
+        print(results)
     return results

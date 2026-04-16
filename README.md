@@ -52,7 +52,12 @@ Chatbot Text-Based Interface
 <!-- Features -->
 ### :dart: Features
 
-- *
+- Get profile's level
+- Get all explanation about every champions counter, matchups, how to play against champions, in all roles.
+- Get global stats (rank, global winrate in the season) of a player
+- Get the top of champions played by the player
+- Get the stats by champion of a player
+- Talk about general questions to the chatbot about League of Legend
 
 <!-- Env Variables -->
 ### :key: Environment Variables
@@ -101,24 +106,24 @@ Install dependencies
 Start the LM server on LM studio on 1234 port
 &
 
-Either you want to use discord bot , you can start `bot.py`
+Either you want to use discord bot , you can start `discord_bot.py`
 
 ```bash
-  python3 bot.py
+  python3 discord_bot.py
 ```
 
 either you want to use the chatbot in your terminal 
 
 ```bash
-  python3 pykeapi.py
+  python3 main.py
 ```
 
 <!-- Usage -->
 ## :eyes: Usage
 
-The text-based chatbot in your terminal is easy to use , just start `pykeapi.py` and talk to it about League of Legend (champs counter, strategy, statistics...) 
+The text-based chatbot in your terminal is easy to use , just start `main.py` and talk to it about League of Legend (champs counter, strategy, statistics...) 
 
-For the discord chatbot, after starting `bot.py` and added it to a server : 
+For the discord chatbot, after starting `discord_bot.py` and added it to a server : 
 
 - call it with `!eliza <riotname>#<tag>`
 - then, ask him questions, talk to it about League of Legend (champs counter, strategy, statistics...) 
