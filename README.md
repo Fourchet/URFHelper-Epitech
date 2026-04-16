@@ -53,7 +53,7 @@ Chatbot Text-Based Interface
 ### :dart: Features
 
 - Get profile's level
-- Get all explanation about every champions counter, matchups, how to play against champions, in all roles.
+- Get all explanation about every champions counter, matchups, how to play against champions, in jungle lane.
 - Get global stats (rank, global winrate in the season) of a player
 - Get the top of champions played by the player
 - Get the stats by champion of a player
@@ -123,7 +123,8 @@ either you want to use the chatbot in your terminal
 
 The text-based chatbot in your terminal is easy to use , just start `main.py` and talk to it about League of Legend (champs counter, strategy, statistics...) 
 
-For the discord chatbot, after starting `discord_bot.py` and added it to a server : 
+For the discord chatbot, after starting `discord_bot.py` and added it to a server or talk to it in private message : 
 
 - call it with `!eliza <riotname>#<tag>`
-- then, ask him questions, talk to it about League of Legend (champs counter, strategy, statistics...) 
+- then, ask him questions, with the command `!ask` to talk to it about League of Legend (champs counter, strategy, statistics...) 
+- If you want to change the riot name, you must redo the command line `!eliza <riotname>#<tag>`.
