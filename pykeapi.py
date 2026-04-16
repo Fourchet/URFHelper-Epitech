@@ -24,7 +24,7 @@ def route_user_input(user_message):
                 {
                     "role": "system",
                     "content": """You are a League of Legends assistant router.
-                    Based on the user message, respond with ONLY a JSON like this UNLESS the question has NOTHING TO DO WITH LEAGUE, IN THAT CASE RETURN AN EMPTY JSON:
+                    Based on the user message, respond with ONLY a JSON like this UNLESS the question has NOTHING TO DO WITH LEAGUE OF LEGENDS (although if the question contains videogames terms, assume its about league of legends), IN THAT CASE RETURN AN EMPTY JSON:
                     {"function": "get_mastery", "name": "KALI YUGA", "tag": "PLUTO", "number": "1"} (use this is the user mentions "points", "most played champ" etc.)
                     or
                     {"function": "get_stats", "name": "KALI YUGA", "tag": "PLUTO", "numberGames": "15", "champ": "Rengar} (use this if the user mentions "stats", "kda" etc.)
@@ -36,6 +36,7 @@ def route_user_input(user_message):
                     - get_stats : user asks about his average kda (kda = kills + assists / death) in the past specified number of games (numberGames). More the kda is high with more of games, the more he plays good the champion and he is really reliable on this champion, if no numberGames is specified, put 30 as default, If the champ is specified, meaning that champ is not NULL only return info about games played on the champion.
                     - get_general : user asks a general league of legends question that doesn't require any player data (champion tips, game mechanics, meta, etc), format it like this:
                     {"function": "get_general", "question": "what are some tips for playing Rengar?"}
+                    - global_WR : user asks about his rank and winrate, format it like this : {"function": "global_WR", "name" : "example1", "tag": "tag1"} (use this function when the user says something like "whats my rank" or "what's my winrate")
                     
                     - get_matchup : user asks about a champion matchup or tips. Return {"function": "get_matchup", "champion": "Gragas"}
                     Examples:
@@ -148,6 +149,15 @@ def main_loop(user_input_param = None):
         elif decision["function"] == "get_stats":
             result = asyncio.run(get_stats(defaultname, defaulttag, decision.get("numberGames", "15"), decision.get("champ")))
             return send_to_ai(result, f"Use only the dictionnary returned by the function(get_stats). Do NOT invent values, just tell to the user the resume (based on this fact : More the kda is high with more of games, 'the more he plays good the champion and he is really reliable on this champion , the user can play well several champions, with the resume say to the user the statistic to prove him' ) of the statistics his average of kda per champion for the last {decision.get("numberGames")}, if the champ is specified only give him his kd for this champ and ignore all others, never return any code")
+        
+        elif decision["function"] == "global_WR":
+            wr = decision.get("wr")
+            tier = decision.get("tier")
+            rank = decision.get("rank")
+            result = asyncio.run(global_WR(defaultname, defaulttag))
+
+            return send_to_ai(result, f"Show the user in a concise way his RANKED_SOLO_5x5 winrate, his RANKED_SOLO_5x5 tier and his RANKED_SOLO_5x5 rank , nothing else, no code")
+            
 
         elif decision["function"] == "get_matchup":
             champ = decision.get("champion")
