@@ -1,8 +1,8 @@
 import asyncio
 import os
-import requests
 import json
 import aiohttp
+
 #function imports
 
 from functions.champion_info import get_champion_info

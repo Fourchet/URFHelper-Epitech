@@ -9,7 +9,6 @@ from discord.ext import commands
 import main
 import dotenv
 import os
-import asyncio
 
 def is_riot_id_valid(id:str)->bool:
     if "#" not in id:
@@ -46,7 +45,7 @@ async def eliza(ctx, *,arg):
         return await ctx.send("Please enter a valid Riot ID")
     global is_active
     is_active = True
-    await ctx.send('Urf helper ready ! Ask me anything :')
+    await ctx.send(f"Hey {riot_id} , I'm Urf Helper ! Ask me anything with the command `!ask <your question>` and I will answer you :")
     return
 
 @bot.command()
