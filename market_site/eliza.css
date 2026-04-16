@@ -17,11 +17,12 @@ body {
     --tertiary-color: #a786da;
     --text-color: #dcd5e7;
     background-color: black;
+    margin: 0;
 }
 
 .head-vid {
     display:flex;
-    height: 1200px;
+    height: 800px;
 }
 
 .head-gif {
@@ -40,7 +41,7 @@ body {
     width: 500px;
     color: var(--text-color);
     z-index: 1;
-    top: 400px;
+    top: 250px;
     left: 38%;
     display: flex;
     flex-direction: column;
@@ -116,5 +117,69 @@ body {
 
 .faq {
     background-color: var(--secondary-color);
+    margin: 10px 0;
+}
+
+.faq.active {
+  border: none;
+}
+
+.wrapper {
+    max-width: 100%;
+    margin: auto;
+    background-color: var(--secondary-color);
+}
+
+.wrapper > p,
+.wrapper > h1 {
+    margin: 1.5rem 0;
+    text-align: center;
+}
+
+.wrapper > h1 {
+    letter-spacing: 3px;
+}
+
+.active,
+.accordion:hover {
+    background-color: var(--primary-color);
+}
+.pannel {
+    padding: 0 2rem 2.5rem 2rem;
+    background-color: var(--primary-color);
+    overflow: hidden;
+    background-color: var(--primary-color);
+    display: none;
+    font-family: league;
+    padding-top: 30px;
+}
+.pannel p {
+    color: var(--text-color);
+    font-size: 1.2rem;
+    line-height: 1.4;
+    padding-left: 2%;
+}
+
+.accordion {
+    background-color: var(--secondary-color);
+    color: var(--text-color);
+    cursor: pointer;
+    font-size: 1.7rem;
     width: 100%;
+    padding: 2rem 2.5rem;
+    border: none;
+    outline: none;
+    transition: 0.4s;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+    font-family: league;
+}
+
+.footer {
+    background-color: #191530;
+    height: 175px;
+    margin: 0;
+    padding: 0;
 }
