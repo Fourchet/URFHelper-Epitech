@@ -25,11 +25,14 @@ async def route_user_input(user_message):
                     {
                         "role": "system",
                         "content": """You are a League of Legends assistant router.
+                        CRITICAL RULE (HIGHEST PRIORITY):
+                        - EVEN IF THERE IS a "name" and a "tag", If you CANNOT answer due to SAFETY like non ethical questions, you MUST still return:
+                        {"function": "blocked"}
+
                         Based on the user message, respond with ONLY a JSON like this UNLESS the question has NOTHING TO DO WITH LEAGUE OF LEGENDS (although if the question contains videogames terms, assume its about league of legends), IN THAT CASE RETURN AN EMPTY JSON:
                         {"function": "get_mastery", "name": "KALI YUGA", "tag": "PLUTO", "number": "1"} (use this is the user mentions "points", "most played champ" etc.)
                         or
                         {"function": "get_stats", "name": "KALI YUGA", "tag": "PLUTO", "numberGames": "15", "champ": "Rengar} (use this if the user mentions "stats", "kda" etc.)
-                        
                         
                         Available functions:
                         - get_summoner : user asks about summoner level, account level, profile
@@ -46,14 +49,9 @@ async def route_user_input(user_message):
                         "how do i play Lee Sin?" -> {"function": "get_matchup", "champion": "Lee Sin", "mode": "as"}
                         BE CAREFUL ON THIS : WHAT DO I DO AGAINST HECARIM -> SHOW HECARIM WEAKNESSES versus WHAT DO I DO AS HECARIM -> SHOW HECARIM STRENGHTS
 
-                        If you cannot answer due to safety, you MUST still return:
-                        {"function": "blocked"}
-
                         The name is everything BEFORE the # and the tag is everything AFTER the #.
                         Example: "NOTORIOUS PIG#KING" -> name="NOTORIOUS PIG", tag="KING"
                         
-                        
-
                         YOU HAVE TO PUT BOTH A NAME AND A TAG IN THE JSON, NEVER RETURN A JSON WITH MISSING INFO.
                         Respond with JSON only, no extra text."""
                                         },
@@ -65,8 +63,7 @@ async def route_user_input(user_message):
                                     "stream": False
                                 }
         ) as response:
-            print("[DEBUG]", response.status)
-            print("[DEBUG]", await response.text()) 
+            #print("[DEBUG]", await response.text()) 
 
             data = await response.json()
             if "choices" not in data:
@@ -96,11 +93,11 @@ async def send_to_ai(text, instruction="Present this League of Legends player in
 
     #print("\nAI RESULTS : :\n")
     if "choices" in data:
-        print(data["choices"][0]["message"]["content"])
-        return data["choices"][0]["message"]["content"]
+        print(f"\n\nURFHelper :{data["choices"][0]["message"]["content"]}")
+        return f"\n\nURFHelper :{data["choices"][0]["message"]["content"]}"
     else:
-        print(data)
-        return data
+        print(f"\n\n{data}")
+        return f"\n\n{data}"
 
 
 defaultname = ""
@@ -108,7 +105,7 @@ defaulttag = ""
     
 async def input_loop():
     while True:
-        user_input = input("\nYou: ")
+        user_input = input("\n\nYou: ")
         if user_input.lower() == "quit":
             break
         await main_loop(user_input)
@@ -125,19 +122,19 @@ async def main_loop(user_input = None):
         return e
 
     if decision.get("function") == "blocked":
-        print("I cannot answer this request. I cannot provide information or guidance on illegal, harmful activities or something not ethical that I'm not supposed to answer")
-        return "I cannot answer this request. I cannot provide information or guidance on illegal, harmful activities or something not ethical that I'm not supposed to answer"
+        print("\n\nURFHelper : I cannot answer this request. I cannot provide information or guidance on illegal, harmful activities or something not ethical that I'm not supposed to answer")
+        return "\n\nURFHelper : I cannot answer this request. I cannot provide information or guidance on illegal, harmful activities or something not ethical that I'm not supposed to answer"
 
     #print(f"[DEBUG] AI decided: {decision}")
 
     # Execute the right function depending on situation
     global defaultname, defaulttag
 
-    print("THATS MY NAME ==="+defaulttag, defaultname)
+    #print("THATS MY NAME ==="+defaulttag, defaultname)
     if decision.get("name") and decision.get("tag"):
         defaultname = decision["name"]
         defaulttag = decision["tag"]
-        print("THATS MY NEW NAME ==="+defaulttag, defaultname)
+        #print("THATS MY NEW NAME ==="+defaulttag, defaultname)
 
     
     if decision["function"] == "get_general":

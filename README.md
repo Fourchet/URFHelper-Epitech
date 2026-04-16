@@ -28,7 +28,7 @@ company would want to use or buy, in order to improve or streamline their busine
 Chatbot Text-Based Interface
 
 <div align="center"> 
-  <img src="./public/images/screenshot-chatbot-TBI.png" alt="screenshot" />
+  <img src="./public/images/screenshot.png" alt="screenshot" />
 </div>
 
 <!-- TechStack -->
@@ -121,10 +121,10 @@ either you want to use the chatbot in your terminal
 <!-- Usage -->
 ## :eyes: Usage
 
-The text-based chatbot in your terminal is easy to use , just start `main.py` and talk to it about League of Legend (champs counter, strategy, statistics...) 
+The text-based chatbot in your terminal is easy to use , just start `main.py` (example : `python3 main.py`) and talk to it about League of Legend (champs counter, strategy, statistics...) 
 
-For the discord chatbot, after starting `discord_bot.py` and added it to a server or talk to it in private message : 
+For the discord chatbot, after starting `discord_bot.py` (example : `python3 discord_bot.py`) and added it to a server or talk to it in private message : 
 
-- call it with `!eliza <riotname>#<tag>`
-- then, ask him questions, with the command `!ask <your question>` to talk to it about League of Legend (champs counter, strategy, statistics...) 
+- Call it with `!eliza <riotname>#<tag>` on discord
+- Then, ask him questions, with the command `!ask <your question>` to talk to it about League of Legend (champs counter, strategy, statistics...) 
 - If you want to change the riot name, you must redo the command line `!eliza <riotname>#<tag>`.
