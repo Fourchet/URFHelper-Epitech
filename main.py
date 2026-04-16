@@ -117,7 +117,7 @@ async def main_loop(user_input = None):
 
     # AI decides which function to call
     try:
-        if user_input != None:
+        if user_input != "" or user_input == None:
             decision = await route_user_input(user_input)
         else:
             raise ValueError("No user input")
