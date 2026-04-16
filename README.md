@@ -52,7 +52,12 @@ Chatbot Text-Based Interface
 <!-- Features -->
 ### :dart: Features
 
-- *
+- Get profile's level
+- Get all explanation about every champions counter, matchups, how to play against champions, in all roles.
+- Get global stats (rank, global winrate in the season) of a player
+- Get the top of champions played by the player
+- Get the stats by champion of a player
+- Talk about general questions to the chatbot about League of Legend
 
 <!-- Env Variables -->
 ### :key: Environment Variables
