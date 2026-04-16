@@ -47,16 +47,65 @@
                 </div>
             </div>
         </div>
-        <div>
+        <div class="wrapper">
             <div class="faq">
-                <button>
-                    how is this batter
-                    <i></i>
+                <button class="accordion">
+                    How does it work ?
+                    <i class="fa-solid fa-chevron-down"></i>
                 </button>
                 <div class="pannel">
-                    <p>because</p>
+                    <p>
+                        Krushi is a Public Charitable Trust designed to carry out farming on
+                        extensive scale Natural & Sustainable methods.
+                    </p>
+                </div>
+            </div>
+
+            <div class="faq">
+                <button class="accordion">
+                    how is it profitable ?
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="pannel">
+                    <p>
+                        Krushi is a Public Charitable Trust designed to carry out farming on
+                        extensive scale Natural & Sustainable methods.
+                    </p>
+                </div>
+            </div>
+
+            <div class="faq">
+                <button class="accordion">
+                    What is Krushi?
+                    <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="pannel">
+                    <p>
+                        Krushi is a Public Charitable Trust designed to carry out farming on
+                        extensive scale Natural & Sustainable methods.
+                    </p>
                 </div>
             </div>
         </div>
+        <script>
+            var acc = document.getElementsByClassName("accordion");
+            var i;
+
+            for (i = 0; i < acc.length; i++) {
+                acc[i].addEventListener("click", function () {
+                    this.classList.toggle("active");
+                    this.parentElement.classList.toggle("active");
+
+                    var pannel = this.nextElementSibling;
+
+                    if (pannel.style.display === "block") {
+                        pannel.style.display = "none";
+                    } else {
+                        pannel.style.display = "block";
+                    }
+                });
+            }
+        </script>
+        
     </body>
 </html>
