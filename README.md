@@ -126,5 +126,5 @@ The text-based chatbot in your terminal is easy to use , just start `main.py` an
 For the discord chatbot, after starting `discord_bot.py` and added it to a server or talk to it in private message : 
 
 - call it with `!eliza <riotname>#<tag>`
-- then, ask him questions, with the command `!ask` to talk to it about League of Legend (champs counter, strategy, statistics...) 
+- then, ask him questions, with the command `!ask <your question>` to talk to it about League of Legend (champs counter, strategy, statistics...) 
 - If you want to change the riot name, you must redo the command line `!eliza <riotname>#<tag>`.
