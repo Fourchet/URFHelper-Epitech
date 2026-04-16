@@ -125,7 +125,8 @@ async def main_loop(user_input = None):
         return e
 
     if decision.get("function") == "blocked":
-        return "I cannot answer this request. I cannot provide information or guidance on illegal, harmful activities or something not ethical"
+        print("I cannot answer this request. I cannot provide information or guidance on illegal, harmful activities or something not ethical that I'm not supposed to answer")
+        return "I cannot answer this request. I cannot provide information or guidance on illegal, harmful activities or something not ethical that I'm not supposed to answer"
 
     #print(f"[DEBUG] AI decided: {decision}")
 
