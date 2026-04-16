@@ -1,11 +1,12 @@
 import os
 import requests
 from dotenv import load_dotenv
+from pprint import pprint
 
 load_dotenv()
 API_KEY = os.getenv("RIOT_API_KEY")
 
-async def get_stats(name, tag, numberGames, champ=None):
+async def get_stats(name, tag, numberGames=35, champ=None):
     headers = {"X-Riot-Token": API_KEY}
 
     url = f"https://europe.api.riotgames.com/riot/account/v1/accounts/by-riot-id/{name}/{tag}"
@@ -41,7 +42,7 @@ async def get_stats(name, tag, numberGames, champ=None):
     for statistics in stats.values():
         statistics["avg_kda"] = statistics["avg_kda"] / statistics["nb_games"]
 
-    print(stats)
+    #print(stats)
     
     total = statistics["wins"] + statistics["losses"]
     if total > 0:
