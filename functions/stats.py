@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 load_dotenv()
 API_KEY = os.getenv("RIOT_API_KEY")
 
-async def get_stats(name, tag, numberGames, champ=None):
+async def get_stats(name, tag, numberGames=35, champ_input=None):
     headers = {"X-Riot-Token": API_KEY}
 
     url = f"https://europe.api.riotgames.com/riot/account/v1/accounts/by-riot-id/{name}/{tag}"
@@ -40,17 +40,14 @@ async def get_stats(name, tag, numberGames, champ=None):
 
     for statistics in stats.values():
         statistics["avg_kda"] = statistics["avg_kda"] / statistics["nb_games"]
-
-    print(stats)
-    
-    total = statistics["wins"] + statistics["losses"]
-    if total > 0:
-        wr = statistics["wins"] / total
-    else:
-        wr = 0
-    statistics["winrate"] = f"{round(wr*100,1)}%"
-    if champ != None:
+        total = statistics["wins"] + statistics["losses"]
+        if total > 0:
+            wr = statistics["wins"] / total
+        else:
+            wr = 0
+        statistics["winrate"] = f"{round(wr*100,1)}%"
+    if champ_input != None:
         for k in list(stats.keys()):
-            if k != champ:
+            if k != champ_input:
                 del stats[k]
     return {k: v for k, v in sorted(stats.items(), key=lambda item: (item[1]["nb_games"], item[1]["winrate"], item[1]["avg_kda"], ), reverse=True)}
