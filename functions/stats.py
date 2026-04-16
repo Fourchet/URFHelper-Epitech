@@ -6,11 +6,8 @@ from pprint import pprint
 load_dotenv()
 API_KEY = os.getenv("RIOT_API_KEY")
 
-<<<<<<< HEAD
+
 async def get_stats(name, tag, numberGames=35, champ_input=None):
-=======
-async def get_stats(name, tag, numberGames=35, champ=None):
->>>>>>> df8c18ca7cb3b1a58b156f61431ccf107283b4b0
     headers = {"X-Riot-Token": API_KEY}
 
     url = f"https://europe.api.riotgames.com/riot/account/v1/accounts/by-riot-id/{name}/{tag}"
@@ -45,7 +42,6 @@ async def get_stats(name, tag, numberGames=35, champ=None):
 
     for statistics in stats.values():
         statistics["avg_kda"] = statistics["avg_kda"] / statistics["nb_games"]
-<<<<<<< HEAD
         total = statistics["wins"] + statistics["losses"]
         if total > 0:
             wr = statistics["wins"] / total
@@ -53,18 +49,6 @@ async def get_stats(name, tag, numberGames=35, champ=None):
             wr = 0
         statistics["winrate"] = f"{round(wr*100,1)}%"
     if champ_input != None:
-=======
-
-    #print(stats)
-    
-    total = statistics["wins"] + statistics["losses"]
-    if total > 0:
-        wr = statistics["wins"] / total
-    else:
-        wr = 0
-    statistics["winrate"] = f"{round(wr*100,1)}%"
-    if champ != None:
->>>>>>> df8c18ca7cb3b1a58b156f61431ccf107283b4b0
         for k in list(stats.keys()):
             if k != champ_input:
                 del stats[k]
