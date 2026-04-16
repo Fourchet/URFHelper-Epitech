@@ -57,6 +57,6 @@ async def ask(ctx, *args):
     response = await main.main_loop(user_input=user_input)
     if not response:
         return await ctx.send("I didn’t get response")
-    await ctx.send(response)
+    await ctx.send(response[13:])
 
 bot.run(token)
