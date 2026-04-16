@@ -50,6 +50,6 @@ async def eliza(ctx, arg):
 @bot.command()
 async def test(ctx, *args):
     input = " ".join(args)
-    await ctx.send(await pykeapi.main_loop(user_input_param=input))
+    await ctx.send(pykeapi.main_loop(user_input_param=input))
 
 bot.run(token)
