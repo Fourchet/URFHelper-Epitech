@@ -42,8 +42,8 @@ async def eliza(ctx, *,arg):
     riot_id = arg
     if not is_riot_id_valid(riot_id):
         print(riot_id)
-        print("Please enter a valid riot id")
-        return
+        print("Please enter a valid Riot ID")
+        return await ctx.send("Please enter a valid Riot ID")
     global is_active
     is_active = True
     await ctx.send('Urf helper ready ! Ask me anything :')
