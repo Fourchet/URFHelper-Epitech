@@ -6,7 +6,7 @@
 ##
 import discord as dis
 from discord.ext import commands
-import pykeapi
+import main
 import dotenv
 import os
 import asyncio
@@ -55,7 +55,7 @@ async def ask(ctx, *args):
     global riot_id
     user_input += f" {riot_id}"
     print(user_input)
-    response = await pykeapi.main_loop(user_input=user_input)
+    response = await main.main_loop(user_input=user_input)
     if not response:
         return await ctx.send("I didn’t get response")
     await ctx.send(response)
