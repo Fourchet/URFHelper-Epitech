@@ -9,7 +9,6 @@ from discord.ext import commands
 import main
 import dotenv
 import os
-import asyncio
 
 def is_riot_id_valid(id:str)->bool:
     if "#" not in id:
