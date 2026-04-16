@@ -134,7 +134,7 @@ async def main_loop(user_input = None):
 
     
     if decision["function"] == "get_general":
-        return send_to_ai(decision["question"], "You are a League of Legends coach. Answer this question clearly and helpfully:")
+        return send_to_ai(decision["question"], "You are a League of Legends coach. Answer this question clearly and helpfully, you can sometimes add ( ‘• ω • `) at the end of messages for a bit of fun")
     
     if decision["function"] == "get_mastery":
         try:
