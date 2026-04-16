@@ -398,5 +398,134 @@
     "strengths": "Only completely broken when you have mastered Jungle, she is the Tempo Queen and can solo carry games by herself. Prioritize Tempo at all time.",
     "weaknesses": "Apart from trying to invade her level 1, there's unfortunately little you can do against Zyra. Look for opportunities around the map and avoid her.",
     "tier_explanation": "Zyra Jungle is still completely broken and people have yet to realize that fact. I posted some Youtube videos showcasing exactly that on my channel (3 now this split, ranging from low master to challenger games). Star tier."
+  },
+
+  {
+    "champion": "Aatrox",
+    "best_in": "KR, EUW",
+    "pathing": "Full clear jungler. Starts red or blue buff depending on matchup, looks to gank after first clear if lanes are set up.",
+    "strengths": "Extremely strong duelist with sustain. Massive teamfight presence with his ultimate. Hard to kill when ahead due to passive revive.",
+    "weaknesses": "Slow early clear. Grievous wounds completely shuts him down. Weak to hard CC before he can land his Qs.",
+    "tier_explanation": "Aatrox jungle is viable but not optimal. He lacks the mobility of dedicated junglers and his clear is slow. Best used by players who know his kit extremely well."
+  },
+  {
+    "champion": "Ahri",
+    "best_in": "EUW, NA",
+    "pathing": "Full clear preferred. Uses mobility from her kit to dodge camps. Looks for ganks post-6 with her ultimate.",
+    "strengths": "Excellent gank potential with charm CC. High mobility with ultimate. Strong pick-off potential in mid game.",
+    "weaknesses": "Weak early clear. Low damage on jungle camps before items. Very reliant on charm landing to be effective.",
+    "tier_explanation": "Ahri jungle is a niche pick. She lacks early damage and clear speed but can make up for it with strong gank setups using Charm."
+  },
+  {
+    "champion": "Bard",
+    "best_in": "EUW",
+    "pathing": "Collects chimes while clearing. Very unique pathing — always tries to grab chimes between camps for stacks.",
+    "strengths": "Incredible roaming potential. Magical Journey provides unmatched map mobility. Tempered Fate ult can win teamfights outright.",
+    "weaknesses": "Very weak duelist. Extremely dependent on landing skillshots. Tempered Fate can throw games if misused.",
+    "tier_explanation": "Bard jungle is a high-skill off-meta pick. Chime stacking makes him scale well but he offers almost no early pressure."
+  },
+  {
+    "champion": "Darius",
+    "best_in": "EUW, NA",
+    "pathing": "Full clear. Very slow jungler early, wants to avoid counter-jungling. Looks for fights near objectives where he can stack bleed.",
+    "strengths": "Insane damage once bleed stacks. Noxian Guillotine resets make him a monster in drawn out teamfights. Hard to duel once ahead.",
+    "weaknesses": "No mobility whatsoever. Extremely easy to kite. Slow clear makes him fall behind fast if invaded.",
+    "tier_explanation": "Darius jungle is weak in the current meta. His lack of mobility and slow clear make him easy to exploit. Only viable if significantly ahead."
+  },
+  {
+    "champion": "Fizz",
+    "best_in": "KR, EUW",
+    "pathing": "Full clear or 3-camp gank. Looks to gank mid heavily post-6 with his ultimate.",
+    "strengths": "Incredible gank threat post-6. Playful/Trickster makes him nearly impossible to catch. Shark ultimate creates massive kill pressure.",
+    "weaknesses": "Weak pre-6. Easy to invade early. Relies heavily on ultimate landing to be relevant.",
+    "tier_explanation": "Fizz jungle is a strong skirmisher post-6 but offers almost nothing before that. Good pick into squishy teams that die to his ultimate."
+  },
+  {
+    "champion": "Maokai",
+    "best_in": "EUW, NA",
+    "pathing": "Full clear preferred. Extremely safe early. Looks to gank with root from W or saplings.",
+    "strengths": "Insane tankiness and healing in the jungle. Nature's Grasp ultimate provides long-range CC. Very hard to kill.",
+    "weaknesses": "Zero damage. Completely reliant on team to follow up. Very slow clear speed.",
+    "tier_explanation": "Maokai jungle is a solid engage tank. His passive healing makes him extremely sustainable but he needs teammates who can capitalize on his CC."
+  },
+  {
+    "champion": "Morgana",
+    "best_in": "EUW, NA, KR",
+    "pathing": "Full clear. Uses W to AoE clear camps quickly. Very fast clear once W is leveled.",
+    "strengths": "Incredibly fast clear with W. Black Shield protects allies from CC. Q root is game-changing if it lands.",
+    "weaknesses": "No mobility at all. Root is easy to dodge for mobile champions. Relies on landing Q to have impact.",
+    "tier_explanation": "Morgana jungle is a strong pick due to her fast W clear and Black Shield utility. Her Q root makes her devastating in coordinated play."
+  },
+  {
+    "champion": "Naafiri",
+    "best_in": "EUW, NA",
+    "pathing": "Fast clear with packmates. Looks to invade or gank early with packmate damage.",
+    "strengths": "Very fast early clear. Strong duelist with packmate pressure. Good pick onto isolated targets.",
+    "weaknesses": "Packmates die quickly in teamfights. Struggles into tanky comps. Needs to snowball to stay relevant.",
+    "tier_explanation": "Naafiri is a straightforward assassin jungler. Simple kit makes her accessible but she falls off if she can't pick off isolated targets."
+  },
+  {
+    "champion": "Nasus",
+    "best_in": "NA",
+    "pathing": "Full clear, stacks Q on camps. Wants to farm endlessly and avoid early fights.",
+    "strengths": "Infinite scaling on Q. Wither makes dueling impossible for most champions late game. Extremely hard to kill with ult.",
+    "weaknesses": "Completely useless early. Worst ganking potential in the game. Requires 200+ Q stacks to be relevant.",
+    "tier_explanation": "Nasus jungle is extremely weak early and relies on getting a massive farm lead. Not recommended unless you love suffering for a strong late game."
+  },
+  {
+    "champion": "Olaf",
+    "best_in": "KR, EUW",
+    "pathing": "Fast early clear. Looks to fight and invade constantly. Thrives on early kills.",
+    "strengths": "Unstoppable ultimate makes him immune to CC. Very strong level 2-3 duelist. Ragnarok lets him dive carries freely.",
+    "weaknesses": "Axes are crucial — missing them is a massive DPS loss. Falls off hard late game. Needs early kills to stay relevant.",
+    "tier_explanation": "Olaf is a strong early game bully who dominates early skirmishes. His ultimate makes him nearly unkillable in duels but he falls off significantly in the late game."
+  },
+  {
+    "champion": "Rumble",
+    "best_in": "KR, EUW",
+    "pathing": "Full clear. Uses Flamespitter to burn through camps. Looks for teamfight situations.",
+    "strengths": "Equalizer ultimate is one of the best AoE damaging abilities in the game. Strong zone control. Good AP damage in early skirmishes.",
+    "weaknesses": "Overheat mechanic requires careful heat management. Slow ganks with no CC outside of Electro-Harpoon slow. Falls off without ultimate.",
+    "tier_explanation": "Rumble jungle is an off-meta pick with a powerful ultimate. His zone control and teamfight damage can be game-winning but he needs setup from teammates."
+  },
+  {
+    "champion": "Sylas",
+    "best_in": "KR, EUW",
+    "pathing": "Full clear or invade early. Strong duelist levels 3-5 with his chains.",
+    "strengths": "Hijack ultimate steals enemy ults — especially powerful into ultimates like Caitlyn, Amumu, or Orianna. Very mobile with E chains. Great sustain in jungle.",
+    "weaknesses": "Weak if enemy team has bad ultimates. Chain Lash needs to hit to set up damage. Falls off against tanks.",
+    "tier_explanation": "Sylas jungle strength is completely dependent on enemy ultimates. Can be absolutely broken or completely mediocre based on matchup."
+  },
+  {
+    "champion": "Trundle",
+    "best_in": "KR, EUW",
+    "pathing": "Full clear. Wants to rush objectives and fight tanks. Pillar of Filth used to isolate targets.",
+    "strengths": "Subjugate ultimate completely counters tanks — stealing their resistances. Strong duelist early. Very fast objective control.",
+    "weaknesses": "Falls off against squishy teams with nothing to steal. Pillar placement requires good game sense. Weak ganks without setup from lanes.",
+    "tier_explanation": "Trundle is the ultimate anti-tank jungler. If the enemy has multiple tanks he becomes one of the strongest picks in the game. Weak into squishy comps."
+  },
+  {
+    "champion": "Twitch",
+    "best_in": "EUW",
+    "pathing": "Full clear with stealth ganks. Invisible approach gives him unique gank angles.",
+    "strengths": "Stealth allows ganking from unexpected angles. Spray and Pray ultimate shreds multiple targets. Scales hard into late game.",
+    "weaknesses": "Extremely squishy. Very weak early clear. Detected by pinks and control wards easily.",
+    "tier_explanation": "Twitch jungle is an off-meta hypercarry pick. Stealth ganks are his only early game tool but his late game DPS is terrifying if he survives."
+  },
+  {
+    "champion": "Vex",
+    "best_in": "EUW, NA",
+    "pathing": "Full clear. Fear Beyond Death ultimate resets on kills making her a chain-kill threat.",
+    "strengths": "Passive Gloom punishes dashes — extremely strong against mobile meta. Ultimate has reset potential for chain executes. Good zone control.",
+    "weaknesses": "Very immobile herself. Weak duelist without Gloom proc. Needs kills to chain ultimate.",
+    "tier_explanation": "Vex jungle is a strong counter to mobile compositions. Her passive makes her extremely frustrating to fight for dash-heavy champions."
+  },
+  {
+    "champion": "Yorick",
+    "best_in": "NA",
+    "pathing": "Full clear. Summons ghouls on camps to speed clear. Very self-sufficient.",
+    "strengths": "Maiden of the Mist is a split-push nightmare. Extremely hard to kill with ghouls and E wall. Strong late game objective control.",
+    "weaknesses": "No mobility. Extremely slow ganks. Maiden AI can be unpredictable. Weak in teamfights.",
+    "tier_explanation": "Yorick jungle is a niche split-push pick. He offers almost nothing in teamfights but his Maiden can take towers by herself if left uncontested."
   }
 ]

@@ -46,6 +46,9 @@ async def route_user_input(user_message):
                         "how do i play Lee Sin?" -> {"function": "get_matchup", "champion": "Lee Sin", "mode": "as"}
                         BE CAREFUL ON THIS : WHAT DO I DO AGAINST HECARIM -> SHOW HECARIM WEAKNESSES versus WHAT DO I DO AS HECARIM -> SHOW HECARIM STRENGHTS
 
+                        If you cannot answer due to safety, you MUST still return:
+                        {"function": "blocked"}
+
                         The name is everything BEFORE the # and the tag is everything AFTER the #.
                         Example: "NOTORIOUS PIG#KING" -> name="NOTORIOUS PIG", tag="KING"
                         
@@ -114,12 +117,16 @@ async def main_loop(user_input = None):
 
     # AI decides which function to call
     try:
-        if user_input != None:
+        if user_input != "" or user_input == None:
             decision = await route_user_input(user_input)
         else:
             raise ValueError("No user input")
     except Exception as e:
         return e
+
+    if decision.get("function") == "blocked":
+        print("I cannot answer this request. I cannot provide information or guidance on illegal, harmful activities or something not ethical that I'm not supposed to answer")
+        return "I cannot answer this request. I cannot provide information or guidance on illegal, harmful activities or something not ethical that I'm not supposed to answer"
 
     #print(f"[DEBUG] AI decided: {decision}")
 
@@ -134,7 +141,7 @@ async def main_loop(user_input = None):
 
     
     if decision["function"] == "get_general":
-        return await send_to_ai(decision["question"], "You are a League of Legends coach. Answer this question clearly and helpfully:")
+        return await send_to_ai(decision["question"], "You are a League of Legends coach. Answer this question clearly and helpfully, you can sometimes add ( ‘• ω • `) at the end of messages for a bit of fun")
     
     if decision["function"] == "get_mastery":
         try:
