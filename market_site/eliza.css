@@ -11,12 +11,12 @@
 }
 
 body {
-    --primary-color: #6c30c4;
+    --primary-color: #7fc9ff;
     --lol-text: #c8aa6e;
-    --secondary-color: #311675;
+    --secondary-color: #7fc9ff;
     --tertiary-color: #a786da;
-    --text-color: #dcd5e7;
-    background-color: black;
+    --text-color: black;
+    background-color: #39aafa;
     margin: 0;
 }
 
@@ -51,7 +51,7 @@ body {
 }
 
 .announce-txt {
-    background-color: var(--secondary-color);
+    background-color: var(--primary-color);
     color: var(--text-color);
     border-radius: 7%;
     width: 100%;
@@ -60,7 +60,7 @@ body {
 }
 
 .get-btn {
-    background-color: var(--primary-color);
+    background-color: var(--lol-text);
     border: none;
     color: var(--text-color);
     padding: 15px 32px;
@@ -142,13 +142,13 @@ body {
 
 .active,
 .accordion:hover {
-    background-color: var(--primary-color);
+    background-color: var(--lol-text);
 }
 .pannel {
     padding: 0 2rem 2.5rem 2rem;
-    background-color: var(--primary-color);
+    background-color: var(--lol-text);
     overflow: hidden;
-    background-color: var(--primary-color);
+    background-color: var(--lol-text);
     display: none;
     font-family: league;
     padding-top: 30px;
